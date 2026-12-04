@@ -636,5 +636,15 @@ footer small{color:var(--mute);display:block;font-size:.8rem}
   addEventListener('load',function(){ScrollTrigger.refresh()});
 })();
 </script>
-
+<script>
+document.querySelectorAll('img, video, source').forEach(el => {
+  ['src', 'poster'].forEach(attr => {
+    let path = el.getAttribute(attr);
+    if (path) {
+      path = path.replace(/^assets\/(img|v)\//, './');
+      el.setAttribute(attr, path);
+    }
+  });
+});
+</script>
 </body></html>
